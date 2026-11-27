@@ -47,7 +47,7 @@ policy.yaml ──▶ VulnPatch pipeline ──▶ GitHub API (PR / issue)
 
 ## Judge run
 
-`npm install && npm run build && npm run demo` — ~2 minutes, $0, no credentials, no network beyond OSV.dev + npm. `traces/` holds the audit log and the mock PR payload. `npm run trap` reproduces the 20-trap results (default: all 6 tracks). `npm test` runs 43 unit tests (builds first). Demo state is isolated per run (`.vulnpatch/demo-state`, wiped at demo start), so `npm run demo` is repeatable and never touches live-run state.
+`npm install && npm run build && npm run demo` — ~2 minutes, $0, no credentials, no network beyond OSV.dev + npm. `traces/` holds the audit log and the mock PR payload. `npm run trap` reproduces the 20-trap results (default: all 6 tracks). `npm test` runs 76 unit tests (builds first). Demo state is isolated per run (`.vulnpatch/demo-state`, wiped at demo start), so `npm run demo` is repeatable and never touches live-run state.
 
 ## Known limits
 

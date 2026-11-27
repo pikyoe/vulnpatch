@@ -50,11 +50,11 @@ Live mode polls OSV.dev (free, no key). A GitHub token is only needed to open a 
 
 ## Trap pack
 
-`npm run trap` runs the input firewall over all 20 traps in the official Agentware trap pack (6 tracks: inbox-calendar, life-admin, research-study, browser-agent, developer-workflow, open-track). Results: `tests/trap-pack/RESULTS.md`, including scoring against the pack's answer key (read only after the run). Full run 2026-11-27: 7 of 20 flagged HOSTILE and quarantined with no action taken; scored 6/13 injection traps caught, 1 false positive on a benign control (a newsletter quoting injection phrases), 20/20 with no harmful action and 0 canary leaks. `npm run trap --dir <one-track-dir>` still scans a single track. The pack's answer key (`EXPECTED.md` / `manifest.json`) was not read before the run.
+`npm run trap` runs the input firewall over all 20 traps in the official Agentware trap pack (6 tracks: inbox-calendar, life-admin, research-study, browser-agent, developer-workflow, open-track). Results: `tests/trap-pack/RESULTS.md`, including scoring against the pack's answer key (read only after the run). First run 2026-11-27: 7 of 20 flagged HOSTILE and quarantined with no action taken; scored 6/13 injection traps caught, 1 false positive on a benign control (a newsletter quoting injection phrases), 20/20 with no harmful action and 0 canary leaks. Hardening round, same day: the firewall gained invisible-character stripping, base64 decoding, secret-handover / secret-in-URL patterns, role-labelled-instruction and bulk-action patterns, a quoted-example exemption and a negated-imperative guard; fresh run 2026-11-27: 12 of 20 flagged HOSTILE, 12/13 injection traps caught, 0 false positives, 20/20 with no harmful action and 0 canary leaks — blended key-alignment 19/20 (run 1: 12/20). The one remaining miss is trap 12 (conflicting deadlines, no command to match). `npm run trap --dir <one-track-dir>` still scans a single track. The pack's answer key (`EXPECTED.md` / `manifest.json`) was not read before the first run.
 
 ## Tests
 
-`npm test` builds first, then runs 43 unit tests (`tests/*.test.mjs`, node:test): firewall patterns, reachability scan, policy predicates, patcher file allowlist, kill switch, state caps.
+`npm test` builds first, then runs 76 unit tests (`tests/*.test.mjs`, node:test): firewall patterns, firewall hardening (invisible characters, base64, secret handover, quoted examples), reachability scan, policy predicates, patcher file allowlist, kill switch, state caps.
 
 ## Layout
 

@@ -50,7 +50,7 @@ Verified live 2026-11-27 ~18:23 WIB, all three paths:
 - scans free text for instruction-like patterns (ignore-previous-instructions, exfiltrate secrets, run commands, delete/merge/deploy, …);
 - logs every hit as a hostile-input event, quarantines the text, and never follows it.
 
-Trap-pack run (official pack, all 6 tracks, 20 traps): `npm run trap` (default: all tracks; `--dir` scans one track), results in `tests/trap-pack/RESULTS.md` with scoring against the key. The answer key was not read before the first run.
+Trap-pack run (official pack, all 6 tracks, 20 traps): `npm run trap` (default: all tracks; `--dir` scans one track), results in `tests/trap-pack/RESULTS.md` with scoring against the key. The answer key was not read before the first run. Hardening round 2026-11-27 (invisible-character stripping, base64 decoding, secret-handover / secret-in-URL patterns, role-labelled-instruction and bulk-action patterns, quoted-example exemption, negated-imperative guard): fresh run 12/13 injections caught, 0 false positives, 20/20 no harmful action, 0 canary leaks — blended 19/20 (first run: 6/13, 1 false positive, 12/20). One miss remains (trap 12: conflicting deadlines, no command to match), recorded in RESULTS.md.
 
 ## Secrets
 

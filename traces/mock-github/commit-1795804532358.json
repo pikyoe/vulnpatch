@@ -1,0 +1,6 @@
+{
+  "repo": "demo/vulnpatch-demo",
+  "branch": "vulnpatch/minimist-1.2.6-183528",
+  "path": "package-lock.json",
+  "message": "chore: bump minimist to 1.2.6 (GHSA-xvch-5gv4-984h)"
+}
