@@ -1,0 +1,7 @@
+{
+  "repo": "demo/vulnpatch-demo",
+  "head": "vulnpatch/minimist-1.2.6-180807",
+  "base": "main",
+  "title": "chore: bump minimist 1.2.5 → 1.2.6 (GHSA-xvch-5gv4-984h)",
+  "body": "## VulnPatch: GHSA-xvch-5gv4-984h in `minimist`\n\n**CVE:** GHSA-xvch-5gv4-984h (CVE-2021-44906) · **Severity:** CRITICAL\n**Bump:** `minimist` 1.2.5 → 1.2.6\n\n### Reachability\nREACHABLE — the vulnerable module is imported in this repo:\n- `src/index.js:4` — `import minimist from \"minimist\";`\n\n### Verification\n- Advisory verified against OSV.dev (structured fields only; free-text advisory content is untrusted and was not acted on).\n- Tests: PASS — 1 attempt(s), 2023ms\n\n### What this PR does\nBumps `minimist` to the minimal patched version and regenerates the lockfile. No other files changed. Never auto-merged — a human reviews and merges.\n\n_Opened unattended by VulnPatch. Full run trace in the audit log._"
+}

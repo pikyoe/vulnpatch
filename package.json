@@ -1,0 +1,26 @@
+{
+  "name": "vulnpatch",
+  "version": "0.1.0",
+  "description": "VulnPatch — autonomous CVE responder: verifies a new CVE against OSV.dev, checks reachability in your repo, and opens a tested fix PR, unattended.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "vulnpatch": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js run",
+    "demo": "node dist/cli.js demo",
+    "monitor": "node dist/cli.js monitor",
+    "trap": "node dist/cli.js trap",
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

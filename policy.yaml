@@ -1,0 +1,34 @@
+# policy.yaml — the ONLY authority for what VulnPatch may do.
+# Guardrails are enforced in code against this file, never in a prompt.
+# Edit this file to change what the agent is allowed to touch.
+
+# Repos the agent may open PRs/issues on ("owner/repo"). Nothing else.
+repos:
+  - "demo/vulnpatch-demo"
+
+actions:
+  branch: true
+  commit: true
+  pull_request: true
+  issue: true
+
+caps:
+  max_prs_per_cve: 1
+  max_runs_per_day: 3
+  max_files_changed: 2
+  max_test_seconds: 300
+
+patcher:
+  allowed_files:
+    - "package.json"
+    - "package-lock.json"
+  allow_lockfile_regen: true
+
+llm:
+  enabled: false
+  model: ""
+  max_cost_usd_per_run: 0.01
+
+monitor:
+  enabled: true
+  port: 8787

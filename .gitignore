@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+.vulnpatch/
+STOP
+*.log
+.DS_Store

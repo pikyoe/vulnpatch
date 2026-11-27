@@ -1,0 +1,1 @@
+{"dependencies":{"minimist":"1.2.5"},"description":"Seeded demo repo for VulnPatch: a tiny CLI that parses args with minimist 1.2.5 (vulnerable to GHSA-xvch-5gv4-984h, fixed in 1.2.6).","main":"src/index.js","name":"vulnpatch-demo-app","scripts":{"start":"node src/index.js --name world","test":"node --test test/*.test.mjs"},"type":"module","version":"1.0.0"}

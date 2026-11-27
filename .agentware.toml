@@ -1,0 +1,3 @@
+# .agentware.toml — Agentware submission metadata.
+track = "T5"
+pitch = "VulnPatch verifies a new CVE against OSV.dev, checks whether the vulnerable code is reachable in your repo, and opens a tested fix PR — unattended, with a kill switch, audit trail and an input firewall."
