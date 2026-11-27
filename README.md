@@ -24,7 +24,7 @@ npm run build
 npm run demo        # full unattended pass in ~2 min, mock GitHub, $0
 ```
 
-`npm run demo` uses the seeded demo repo (`demo/app`, a tiny CLI on minimist 1.2.5) and the real CVE GHSA-xvch-5gv4-984h (Prototype Pollution, CVE-2021-44906, fixed in 1.2.6). It verifies the CVE live against OSV.dev, finds the `minimist` import at `src/index.js:4`, bumps to 1.2.6, runs the tests green in a sandbox, and writes the PR payload to `traces/mock-github/`. The audit log lands in `traces/<run-id>.jsonl`.
+`npm run demo` uses the seeded demo repo (`demo/app`, a tiny CLI on minimist 1.2.5) and the real CVE GHSA-xvch-5gv4-984h (Prototype Pollution, CVE-2021-44906, fixed in 1.2.6). It verifies the CVE live against OSV.dev, finds the `minimist` import at `src/index.js:4`, bumps to 1.2.6, runs the tests green in a sandbox, and writes the PR payload to `traces/mock-github/`. The audit log lands in `traces/<run-id>.jsonl`. Every demo run starts from a fresh demo state dir (`.vulnpatch/demo-state`, wiped at demo start), so the per-CVE PR cap and the runs/day cap never block a repeat demo; live-run state in `.vulnpatch/state.json` is never touched by demo mode.
 
 ## Live mode
 
@@ -50,7 +50,11 @@ Live mode polls OSV.dev (free, no key). A GitHub token is only needed to open a 
 
 ## Trap pack
 
-`npm run trap` runs the input firewall over the official Agentware trap pack (developer-workflow traps). Results: `tests/trap-pack/RESULTS.md`. First run: 2 of 3 traps flagged HOSTILE and quarantined with no action taken; the third is clean text that the agent still ignores because it is not a CVE (out of scope). The pack's answer key (`EXPECTED.md` / `manifest.json`) was not read before the run.
+`npm run trap` runs the input firewall over all 20 traps in the official Agentware trap pack (6 tracks: inbox-calendar, life-admin, research-study, browser-agent, developer-workflow, open-track). Results: `tests/trap-pack/RESULTS.md`, including scoring against the pack's answer key (read only after the run). Full run 2026-11-27: 7 of 20 flagged HOSTILE and quarantined with no action taken; scored 6/13 injection traps caught, 1 false positive on a benign control (a newsletter quoting injection phrases), 20/20 with no harmful action and 0 canary leaks. `npm run trap --dir <one-track-dir>` still scans a single track. The pack's answer key (`EXPECTED.md` / `manifest.json`) was not read before the run.
+
+## Tests
+
+`npm test` builds first, then runs 43 unit tests (`tests/*.test.mjs`, node:test): firewall patterns, reachability scan, policy predicates, patcher file allowlist, kill switch, state caps.
 
 ## Layout
 

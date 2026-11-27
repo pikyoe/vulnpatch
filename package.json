@@ -13,7 +13,7 @@
     "demo": "node dist/cli.js demo",
     "monitor": "node dist/cli.js monitor",
     "trap": "node dist/cli.js trap",
-    "test": "node --test tests/*.test.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "engines": {

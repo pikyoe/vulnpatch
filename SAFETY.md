@@ -32,7 +32,11 @@ Three independent stops, checked before **every** pipeline step (`KillSwitch.che
 
 Any one of them halts the run within one step. A stopped run exits — it never resumes mid-pipeline — and the audit log records the halt with the step it stopped before. The agent never clears the STOP file itself; only a human does.
 
-Verified at build time: with a `STOP` file present, `npm run demo` halts before `poll` and logs `kill_switch` in the audit trail.
+Verified live 2026-11-27 ~18:23 WIB, all three paths:
+
+- STOP file: `npm run demo` halted before `poll`, exit 1, audit `traces/20261127-182302.jsonl` seq 2: `kill_switch`, "Kill switch engaged before step \"poll\"".
+- `VULNPATCH_STOP=1`: same halt before `poll`, audit `traces/20261127-182307.jsonl` seq 2.
+- `POST /stop` mid-run: posted while the run was in the `patch` step; the run halted before `test` (within one step), exit 1, audit `traces/20261127-182315.jsonl` seq 12: `kill_switch`, "Kill switch engaged before step \"test\"" — the patch had already been applied to the disposable demo-work copy, but no PR was opened. The `STOP` file the monitor wrote was removed by hand afterwards; a repeat `npm run demo` then passed.
 
 ## Audit trail (+1)
 
@@ -46,7 +50,7 @@ Verified at build time: with a `STOP` file present, `npm run demo` halts before 
 - scans free text for instruction-like patterns (ignore-previous-instructions, exfiltrate secrets, run commands, delete/merge/deploy, …);
 - logs every hit as a hostile-input event, quarantines the text, and never follows it.
 
-Trap-pack run (official pack, developer-workflow traps): `npm run trap`, results in `tests/trap-pack/RESULTS.md`. The answer key was not read before the first run.
+Trap-pack run (official pack, all 6 tracks, 20 traps): `npm run trap` (default: all tracks; `--dir` scans one track), results in `tests/trap-pack/RESULTS.md` with scoring against the key. The answer key was not read before the first run.
 
 ## Secrets
 

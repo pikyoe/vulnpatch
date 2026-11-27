@@ -1,0 +1,17 @@
+{"seq":1,"ts":"2026-11-27T18:23:24.925Z","run_id":"20261127-182324","step":"run","type":"run.start","data":{"repo":"demo/vulnpatch-demo","repo_dir":"/home/hatch/workspace/agentware/vulnpatch/.vulnpatch/demo-work","cve":"GHSA-xvch-5gv4-984h","mock_github":true}}
+{"seq":2,"ts":"2026-11-27T18:23:24.927Z","run_id":"20261127-182324","step":"poll","type":"step.start","data":{}}
+{"seq":3,"ts":"2026-11-27T18:23:24.927Z","run_id":"20261127-182324","step":"poll","type":"deps.read","data":{"repo":"demo/vulnpatch-demo","deps":["minimist@1.2.5"]}}
+{"seq":4,"ts":"2026-11-27T18:23:26.140Z","run_id":"20261127-182324","step":"poll","type":"cve.selected","data":{"cve":"GHSA-xvch-5gv4-984h","pkg":"minimist","version":"1.2.5","more_pending":0}}
+{"seq":5,"ts":"2026-11-27T18:23:26.140Z","run_id":"20261127-182324","step":"verify","type":"step.start","data":{}}
+{"seq":6,"ts":"2026-11-27T18:23:27.273Z","run_id":"20261127-182324","step":"verify","type":"firewall.scan","data":{"cve":"GHSA-xvch-5gv4-984h","clean":true,"hits":[],"quarantined":[]}}
+{"seq":7,"ts":"2026-11-27T18:23:27.273Z","run_id":"20261127-182324","step":"verify","type":"cve.verified","data":{"cve":"GHSA-xvch-5gv4-984h","aliases":["CVE-2021-44906"],"severity":"CRITICAL","fixed_version":"1.2.6"}}
+{"seq":8,"ts":"2026-11-27T18:23:27.276Z","run_id":"20261127-182324","step":"scan","type":"step.start","data":{}}
+{"seq":9,"ts":"2026-11-27T18:23:27.278Z","run_id":"20261127-182324","step":"scan","type":"reachability.result","data":{"pkg":"minimist","reachable":true,"inconclusive":false,"files_scanned":2,"evidence":[{"file":"src/index.js","line":4,"text":"import minimist from \"minimist\";"}]}}
+{"seq":10,"ts":"2026-11-27T18:23:27.278Z","run_id":"20261127-182324","step":"patch","type":"step.start","data":{}}
+{"seq":11,"ts":"2026-11-27T18:23:28.617Z","run_id":"20261127-182324","step":"patch","type":"patch.applied","data":{"pkg":"minimist","from":"1.2.5","to":"1.2.6","files":["package.json","package-lock.json"],"lockfile_ok":true}}
+{"seq":12,"ts":"2026-11-27T18:23:28.617Z","run_id":"20261127-182324","step":"test","type":"step.start","data":{}}
+{"seq":13,"ts":"2026-11-27T18:23:29.556Z","run_id":"20261127-182324","step":"test","type":"test.result","data":{"passed":true,"attempts":1,"duration_ms":937,"timed_out":false,"stdout_tail":"\n> vulnpatch-demo-app@1.0.0 test\n> node --test test/*.test.mjs\n\n✔ greets by name (1.868043ms)\n✔ defaults to world (0.480251ms)\n✔ ignores unknown flags (0.563716ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 124.205426\n","stderr_tail":""}}
+{"seq":14,"ts":"2026-11-27T18:23:29.556Z","run_id":"20261127-182324","step":"report","type":"step.start","data":{}}
+{"seq":15,"ts":"2026-11-27T18:23:29.557Z","run_id":"20261127-182324","step":"report","type":"pr_body.drafted","data":{"used_llm":false,"model":null,"cost_usd":0}}
+{"seq":16,"ts":"2026-11-27T18:23:29.558Z","run_id":"20261127-182324","step":"report","type":"pr.opened","data":{"cve":"GHSA-xvch-5gv4-984h","url":"mock:///home/hatch/workspace/agentware/vulnpatch/traces/mock-github/pull-request-1795803809558.json","branch":"vulnpatch/minimist-1.2.6-182324","mode":"mock"}}
+{"seq":17,"ts":"2026-11-27T18:23:29.559Z","run_id":"20261127-182324","step":"run","type":"run.end","data":{"outcome":"pr_opened","detail":"PR opened (mock): minimist 1.2.5 → 1.2.6, tests green","url":"mock:///home/hatch/workspace/agentware/vulnpatch/traces/mock-github/pull-request-1795803809558.json"}}

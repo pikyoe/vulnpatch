@@ -1,0 +1,3 @@
+{"seq":1,"ts":"2026-11-27T18:23:07.834Z","run_id":"20261127-182307","step":"run","type":"run.start","data":{"repo":"demo/vulnpatch-demo","repo_dir":"/home/hatch/workspace/agentware/vulnpatch/.vulnpatch/demo-work","cve":"GHSA-xvch-5gv4-984h","mock_github":true}}
+{"seq":2,"ts":"2026-11-27T18:23:07.836Z","run_id":"20261127-182307","step":"halt","type":"kill_switch","data":{"message":"Kill switch engaged before step \"poll\""}}
+{"seq":3,"ts":"2026-11-27T18:23:07.836Z","run_id":"20261127-182307","step":"run","type":"run.end","data":{"outcome":"halted","detail":"Kill switch engaged before step \"poll\""}}
